@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Results</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#f4f4f4;
+display:flex;
+flex-direction:column;
+min-height:100vh;
+}
+
+.container{
+flex:1;
+padding:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+box-shadow:0px 4px 10px rgba(0,0,0,0.2);
+}
+
+.stats{
+display:flex;
+gap:20px;
+margin-bottom:20px;
+}
+
+.stat{
+background:#333;
+color:white;
+padding:15px;
+flex:1;
+text-align:center;
+border-radius:5px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#28a745;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+.shortlisted{
+background-color:#e6ffe6;
+}
+
+.rejected{
+background-color:#ffe6e6;
+}
+
+.progress{
+background:#ddd;
+height:8px;
+border-radius:5px;
+}
+
+.bar{
+background:#28a745;
+height:8px;
+border-radius:5px;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:10px;
+margin-top:auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="stats">
+<div class="stat">Total: {{ total }}</div>
+<div class="stat">Shortlisted: {{ shortlisted }}</div>
+<div class="stat">Rejected: {{ rejected }}</div>
+<div class="stat">Top Score: {{ top_score }}%</div>
+</div>
+
+<div class="card">
+
+<table>
+<tr>
+<th>Rank</th>
+<th>Name</th>
+<th>Score</th>
+<th>Matched</th>
+<th>Missing</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for r in results %}
+<tr class="{% if r.shortlisted %}shortlisted{% else %}rejected{% endif %}">
+
+<td>{{ loop.index }}</td>
+
+<td>{{ r.name }}</td>
+
+<td>
+{{ r.score|default(0) }}%
+<div class="progress">
+<div class="bar" ></div>
+</div>
+</td>
+
+<td>{{ r.matched_skills | default([]) | join(', ') }}</td>
+
+<td>{{ r.missing_skills | default([]) | join(', ') }}</td>
+
+<td>
+{% if r.shortlisted %}
+<span style="color:green;font-weight:bold;">Shortlisted</span>
+{% else %}
+<span style="color:red;font-weight:bold;">Rejected</span>
+{% endif %}
+</td>
+
+<td>
+<a href="/view/{{ r.name }}" target="_blank">View</a> |
+<a href="/download/{{ r.name }}">Download</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+<footer>
+AI Resume Screening System - Advanced Project
+</footer>
+
+</body>
+</html>

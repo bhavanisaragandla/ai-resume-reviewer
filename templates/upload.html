@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Screener</title>
+    <style>
+        body { background: #333; margin: 0; font-family: sans-serif; color: white; }
+        .navbar { background: #222; padding: 15px 50px; display: flex; justify-content: space-between; border-bottom: 2px solid #ffc107; }
+        .container { display: flex; justify-content: center; padding: 50px; }
+        .upload-box { background: #f8f9fa; color: #333; padding: 40px; border-radius: 10px; width: 600px; }
+        label { font-weight: bold; display: block; margin-top: 15px; }
+        input, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn-analyze { background: #28a745; color: white; padding: 12px 20px; border: none; border-radius: 5px; margin-top: 20px; cursor: pointer; font-weight: bold; }
+        footer { position: fixed; bottom: 0; width: 100%; text-align: center; background: #222; padding: 10px; font-size: 12px; color: #777; }
+        #file-list { margin-top: 5px; font-size: 14px; color: #555; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div style="color: #ffc107; font-weight: bold;">AI Resume Screener</div>
+        <div><a href="/dashboard" style="color:white; text-decoration:none; margin-left:15px;">Dashboard</a></div>
+    </nav>
+
+    <div class="container">
+        <div class="upload-box">
+            <h2 style="text-align:center; color: #2c3e50;">Upload Resumes for Screening</h2>
+
+            <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+                <label>Job Description:</label>
+                <textarea name="jd" rows="4" placeholder="e.g. Data Scientist"></textarea>
+                
+                <label>Required Skills (comma-separated):</label>
+                <input type="text" name="skills" placeholder="python, java, machine learning">
+                
+                <label>Upload Resumes (PDF, DOCX, TXT):</label>
+                <input type="file" name="resumes" id="resumes" multiple required>
+                <small>You can upload multiple files.</small>
+
+                <!-- File list will appear here -->
+                <div id="file-list"></div>
+                
+                <br>
+                <button type="submit" class="btn-analyze">Analyze Candidates</button>
+
+            </form>
+        </div>
+    </div>
+
+    <footer>© 2026 AI Resume Screener. All rights reserved.</footer>
+
+    <script>
+        // Show selected files dynamically
+        const fileInput = document.getElementById('resumes');
+        const fileList = document.getElementById('file-list');
+
+        fileInput.addEventListener('change', () => {
+            fileList.innerHTML = '';
+            const files = Array.from(fileInput.files);
+            files.forEach(file => {
+                const div = document.createElement('div');
+                div.textContent = file.name;
+                fileList.appendChild(div);
+            });
+        });
+    </script>
+</body>
+</html>
